@@ -21,7 +21,7 @@ The right-hand side is the moment 0 map. The equality is checked on every cube a
 **Mask.** The noise of the summed map and the mask of significant emission follow Teague (2019):
 
 ```math
-\sigma_M = \sigma\,\Delta v\,\sqrt{N_v}, \qquad \Omega = \{(x, y) : M_0 > 3\,\sigma_M\}
+\sigma_M = \sigma\,\Delta v\,\sqrt{N_v}, \qquad \Omega = \{(x, y) : M_0 \gt 3\,\sigma_M\}
 ```
 
 **Display.** An image $I$ becomes a frame through $F = Q_8(c(D(I)))$ with $D(I) = \mathrm{clip}(I / s, 0, 1)$, where $s$ is the 99.8th percentile of $I$, $c$ is the colormap and $Q_8$ rounds each color channel to 8 bits. The reference frame uses a linear gray ramp.
@@ -55,7 +55,7 @@ L is the mean of the color channels, g(L) a tint from teal in shadows to orange 
 **Absorption.** With the channels ordered front to back,
 
 ```math
-I_\tau(x, y) = \sum_{k=1}^{N_v} T_k\,\Delta v \prod_{j<k} \exp\left(-\kappa\,T^{+}_j\,\Delta v\right), \qquad \kappa = \frac{\tau}{T_{\max}\,\Delta v}
+I_\tau(x, y) = \sum_{k=1}^{N_v} T_k\,\Delta v \prod_{j \lt k} \exp\left(-\kappa\,T^{+}_j\,\Delta v\right), \qquad \kappa = \frac{\tau}{T_{\max}\,\Delta v}
 ```
 
 where $T_{\max}$ is the maximum of the cube. The setting $\tau$ is the optical depth of one channel at the peak brightness of the cube. The emission term keeps the signed $T_k$, so that $\tau = 0$ returns the reference; the opacity uses $T^{+}$ because an optical depth cannot be negative.
