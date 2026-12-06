@@ -60,6 +60,22 @@ Orbit of NGC 628 from 0&deg; to 30&deg; at a velocity stretch of 1, scored frame
 Verdicts at the default settings. Left: share of the 232 objects for which each operator is preserving, conditional or distorting. Right: share distorting within each object type.
 </sub></p>
 
+<p align="center">
+  <img src="docs/figures/limits.png" width="100%" alt="Share of objects within the limit against the setting, for the orbit, absorption, the noise threshold, Lambert shading and film grain">
+</p>
+
+<p align="center"><sub>
+Limits. Share of objects whose limit is at least the value on the horizontal axis, so that every setting up to that value stays out of the distorting band. Black: all 232 objects with bands; colors: object types; dashed lines: default settings.
+</sub></p>
+
+<p align="center">
+  <img src="docs/figures/explain.png" width="100%" alt="Rank agreement between object types, reference control against signal-to-noise ratio, variance explained by type and by data properties, and repeated objects">
+</p>
+
+<p align="center"><sub>
+What the verdicts depend on. (a) Mean rank correlation between the operator rankings of two objects, by pair of object types. (b) The reference line, the score of the reference control, falls with the peak signal-to-noise ratio of the moment 0 map. (c) Variance explained by the object type, by six data properties and by both. (d) Number of default settings, out of 17, with the same verdict for the two cubes of a repeated object.
+</sub></p>
+
 ## Method
 
 <p align="center">
