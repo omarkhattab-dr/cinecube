@@ -1,0 +1,20 @@
+{
+ "cube": "ngc2403",
+ "vdb": "results/houdini/vdb/ngc2403.vdb",
+ "out": "results/houdini/renders/ngc2403_plain",
+ "resolution": [
+  384,
+  384
+ ],
+ "theta_deg": 0,
+ "stretch": 1,
+ "samples": 64,
+ "volume_step": 0.5,
+ "engine": "cpu",
+ "emission_scale": 1.0,
+ "absorption": 0,
+ "scatter": 0,
+ "anisotropy": 0,
+ "light": null,
+ "dof": null
+}

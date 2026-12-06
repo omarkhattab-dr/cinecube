@@ -1,0 +1,30 @@
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Operator & Stage & Definition & Settings \\
+\midrule
+Transfer & Clip at zero & V & $T \mapsto T^{+}$ & -- \\
+ & Log stretch & V & $T \mapsto \log_{10}(1 + T^{+}/\sigma)$ & -- \\
+ & Asinh stretch & V & $T \mapsto \operatorname{asinh}(T^{+}/\sigma)$ & -- \\
+ & Noise threshold & V & $T \mapsto T\,[\,T > k\sigma\,]$ & $k$: 1, 2, \textbf{3}, 5 \\
+\midrule
+Compositing & Absorption & V & \cref{eq:absorb} & $\tau$: 0.1, 0.25, \textbf{0.35}, 0.5, 1, 1.5, 2 \\
+ & Maximum intensity & V & $I = \max_k T(x,y,v_k)$ & -- \\
+\midrule
+Color & Colormap & I & gray ramp replaced by $c$ & \textbf{inferno}, viridis, gray, jet \\
+ & Teal-orange grade & I & $F \mapsto (1-q)\,F + q\,g(L)$ & $q$: 0.2, 0.4, \textbf{0.6}, 0.8, 1 \\
+ & Non-monotone grade & I & $F \mapsto (1-q)\,F + q\,(1 - |2L - 1|)$ & $q$: 0.25, 0.5, \textbf{0.75}, 1 \\
+\midrule
+Camera & Orbit & V & \cref{eq:orbit} & $\phi$: 0, 2, 4, 6, 8, 10, 15, 20, \textbf{30}, 45, 60, 90; $a$: \textbf{1}, 2, 3 \\
+\midrule
+Focus & Depth of field & V & channel $k$ blurred by $G_{w_k}$,\; $w_k = w\,|k - k_0|/k_0$ & $w$: 0.5, 1, 2, \textbf{3}, 4, 6, 8 \\
+\midrule
+Lighting & Lambert shading & V & $T \mapsto T\,(1 - q + q\lambda)$,\; $\lambda = (\hat{\mathbf{n}}\cdot\boldsymbol{\ell})^{+}$ & $q$: 0.2, 0.35, 0.6, \textbf{0.7} \\
+\midrule
+Post & Bloom & I & $F \mapsto F + g\;G_{7} * (F - 0.35)^{+}$ & $g$: 0.5, 1, \textbf{1.6}, 2.5, 4 \\
+ & Vignette & I & $F \mapsto F\,(1 - q\,r^{2})$ & $q$: 0.25, \textbf{0.5}, 0.75, 1 \\
+ & Film grain & I & $F \mapsto F + \mathcal{N}(0, q^{2})$ & $q$: 0.01, \textbf{0.03}, 0.06, 0.1 \\
+\midrule
+Resampling & Spectral binning & V & mean of $n$ adjacent channels & $n$: \textbf{2}, 4, 8 \\
+ & Sky resampling & M & $I_0$ reduced $n$ times, then restored & $n$: \textbf{2}, 4, 8; \textbf{nearest}, bilinear \\
+\bottomrule
+\end{tabular}

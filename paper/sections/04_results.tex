@@ -1,0 +1,89 @@
+\section{Experiments and results}
+\label{sec:results}
+
+\paragraph{Setup}
+Unless stated otherwise, results refer to the 260 objects of the sample (\cref{tab:data}), and statistics that involve a band to the 232 objects with bands; a share estimated on 232 objects carries a 95\% Wilson interval of at most $\pm 6.4$ percentage points. The pipeline is written in Python with NumPy~\cite{harris2020numpy}, SciPy~\cite{virtanen2020scipy}, scikit-image~\cite{vanderwalt2014skimage}, Astropy~\cite{astropy2022}, spectral-cube~\cite{ginsburg2019spectralcube} and the colormaps of Matplotlib~\cite{hunter2007matplotlib}. One command downloads the 407 archive files (209~GB), cuts the cubes, renders and scores the frames and writes the result tables; with fixed random seeds the run is deterministic and takes 3~h 15~min on two CPU cores. The code is at \mbox{\url{https://github.com/omarkhattab-dr/cinecube}}.
+
+\subsection{Validation of the measurement}
+\label{sec:validation}
+
+\paragraph{Zero point and controls}
+The reference render equals the moment~0 map to within $1.4 \times 10^{-14}$ of its peak on all 277 cubes that pass the quality criteria (the sample, the 15 repeats and two cubes with noisy edge channels), so \cref{eq:equivalence} holds to floating-point precision. The shuffled and noise controls fix the floor (medians of 0.000, quartiles within $\pm 0.011$). The reference control has a median of 0.985 (quartiles 0.956 and 0.994): reading 26 gray levels from a legend costs about 1.5\% of the rank correlation before any operator is applied. The blur control has a median of 0.829 (0.732 and 0.901), which leaves a conditional band with a median width of 0.128. The wrong-ramp control (median 0.993) scores above the reference on 82\% of the objects, because a rank correlation ignores a monotone change of the display.
+
+\paragraph{Path tracer}
+To test whether the zero point survives in a production renderer, we export each cube as an OpenVDB volume~\cite{museth2013vdb} with $T^{+}$ as density and render it in Blender Cycles~\cite{blender} as a purely emissive medium (orthographic camera along the velocity axis, one pixel per voxel, 256 samples per pixel). After a least-squares fit of one global scale factor, the largest difference from $\sum_k T^{+}_k \Delta v$ over $\Omega$ is below 1\% of the peak for 275 of the 277 volumes (median 0.22\%). The two exceptions (1.06\% and 1.30\%) fall to 0.24\% and 0.31\% at 4096 samples, as expected for Monte Carlo noise.
+
+\paragraph{Reproducibility}
+A second run of the full catalog on a different machine assigned the same band to all 27{,}146 frames, with scores that differ by at most $1.4 \times 10^{-15}$. For the four pilot objects that we had first cut by hand, the automatic cut changes at most 4 of the 17 default-setting verdicts.
+
+\paragraph{Second renderer}
+For the presentation we also built a real-time GPU ray marcher in TouchDesigner. On the four pilot cubes, over the 55 settings per cube that both renderers share, its scores rank the frames as ours do ($r_s = 0.87$ to $0.98$); the vignette and the grade use the same formulas in both, which makes this agreement slightly generous.
+
+\subsection{Verdicts at the default settings}
+\label{sec:verdicts}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_verdicts.pdf}
+  \caption{\textbf{Verdicts at the default settings.} (a)~Share (\%) of the 232 objects with bands for which each operator is preserving, conditional or distorting. (b)~Distorting share by object type; small types carry wide intervals (9 clouds: 8 in 9 has a 95\% Wilson interval of 57\% to 98\%).}
+  \label{fig:verdicts}
+\end{figure*}
+
+Of the 22{,}504 operator frames of the 232 objects, 12.2\% are preserving, 44.5\% conditional and 43.3\% distorting. At the default settings (\cref{fig:verdicts}a), three groups stand out. Five operators are distorting on at most 3 of the 232 objects: the inferno colormap is preserving on 96\% (viridis on 99\%, jet on 94\%), spectral binning is never distorting, and clipping at zero, depth of field and bloom are conditional on 92\% to 98\%. Two operators are distorting on most objects: an orbit of $30^\circ$ on all 232, and maximum intensity projection on 89\%. The remaining ten depend on the object, from absorption at $\tau = 0.35$ (distorting on 4\%, preserving on 50\%) to Lambert shading (distorting on 43\%) and the noise threshold (47\%). Of the two secondary scores, structure kept is lowest for the orbit, the two stretches and maximum intensity projection (medians of 0.29 to 0.33, against 0.76 for the reference). Flux visible separates little: its median is 0.86 for the noise threshold, 0.83 for the orbit and at least 0.96 for every other operator, but the noise control already reaches 0.87.
+
+\paragraph{By object type}
+Molecular clouds are the most fragile (\cref{fig:verdicts}b): vignette, sky resampling, the two stretches and Lambert shading are each distorting on 8 of the 9 clouds. Clouds fill the frame (median mask fraction of 0.75, against 0.27 for all objects with bands), so the blur control costs them little and their conditional band is narrow (median width of 0.017, against 0.138). The noise threshold separates the types most sharply: it is distorting on all 31 disks and on 83\% of the dwarf galaxies, consistent with faint extended emission that a cut at $3\sigma$ per channel removes, but on only 20\% of the protostars and 23\% of the spirals in CO.
+
+\paragraph{Qualitative examples}
+\Cref{fig:teaser} shows that the verdicts are relative to the object: the thresholded frame of HD~163296 scores higher than that of NGC~628 ($\rho = 0.84$ against $0.78$) and is nevertheless distorting, because the blur line of the disk is higher ($\rho_{\mathrm{blur}} = 0.86$ against $0.75$). A low score usually has a visible cause: maximum intensity projection turns the channel pattern of the disk into a pinwheel that the moment~0 map does not contain. The orbit is the exception: at $30^\circ$ NGC~628 remains recognizable, but its emission is displaced in proportion to its velocity ($\rho = 0.17$).
+
+\subsection{Limits of each setting}
+\label{sec:limits}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_limits.pdf}
+  \caption{\textbf{How far each setting can go.} Share of objects whose limit $p^\star$ is at least the value on the horizontal axis, i.e.\ every setting up to that value stays out of the distorting band. Black: all 232 objects with bands; colors: object types (simulated disks omitted); dashed lines: default settings. First panel: three velocity stretches $a$ of the orbit.}
+  \label{fig:limits}
+\end{figure*}
+
+\Cref{fig:limits} reports the share of objects whose limit $p^\star$ reaches a given value. The camera has the smallest budget. At velocity stretch $a = 1$, an orbit of $4^\circ$ stays within the limit for 77\% of the objects, $6^\circ$ for 49\%, $10^\circ$ for 19\% and $20^\circ$ for 2\%; the median limit is $4^\circ$, from below $2^\circ$, the first step of the grid, for clouds to $8^\circ$ for protostars. Stretching the velocity axis, which makes the view look more three-dimensional, shrinks the budget: at $a = 2$ only 29\% of the objects tolerate $4^\circ$, and at $a = 3$ only 12\%. Absorption has a median limit of $\tau = 1$, from $\tau = 0.25$ for clouds to the top of the grid, $\tau = 2$, for protostars and spirals in CO. Post-processing is cheap: bloom stays within the limit up to the largest gain for 87\% of the objects, depth of field up to $w = 4$ for all, and a vignette of strength 0.5 for 92\%. Film grain and Lambert shading have sharper edges: 93\% of the objects tolerate a grain amplitude of 0.03 but 37\% one of 0.1, and 86\% tolerate a shading strength of 0.6 but 57\% one of 0.7.
+
+\subsection{Object type or data}
+\label{sec:typeordata}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig_explain.pdf}
+  \caption{\textbf{What the verdicts depend on.} (a)~Mean Spearman correlation between the rankings that two objects give to the 17 default-setting scores, by pair of object types. (b)~The reference line falls with the peak signal-to-noise ratio of $M_0$; symbols as in \cref{fig:limits}, open for the 28 objects without bands. (c)~Variance explained by the object type, by six data properties and by both. (d)~Number of default settings, out of 17, with the same verdict for the two cubes of a repeated object.}
+  \label{fig:explain}
+\end{figure*}
+
+\paragraph{Agreement between objects}
+We rank the 17 default-setting scores within each object and correlate the rankings of all pairs of objects. The mean Spearman correlation is 0.71 within a type and 0.64 between types (\cref{fig:explain}a; permutation test with 2{,}000 shuffles of the type labels, $p < 0.001$). Objects of one type rank the operators more alike, but the effect is small: a ranking transfers only in part to another object.
+
+\paragraph{Type versus data properties}
+We regress the rank of each response on indicator variables for the type, on the ranks of six data properties (peak signal-to-noise ratio of $M_0$, fraction of the frame inside $\Omega$, object size in beams, $b$, $N_v$ and frame size), and on both (\cref{fig:explain}c). The type alone explains 33\% of the variance of the reference line $\rho_{\mathrm{ref}}$ and 25\% of the blur line $\rho_{\mathrm{blur}}$, against 67\% and 42\% for the data properties, and the same ordering holds for the limits of orbit, absorption and depth of field. The limits of the noise threshold and of Lambert shading are the exceptions (46\% and 25\% for the type, against 14\% and 16\%). The strongest single relation is between the reference line and the signal-to-noise ratio ($r_s = -0.77$, $n = 260$; \cref{fig:explain}b): the deeper the cube, the less of its dynamic range fits into 26 gray levels. This is also why 28 objects have no bands: their median signal-to-noise ratio is 347, against 54 for the others, and for 23 of them the blurred map reads back better than the plain one.
+
+\paragraph{Repeats}
+Type and release are confounded, because most types come from one or two releases. The 15 repeat cubes give a paired test with the object held fixed (\cref{fig:explain}d). The eight pairs that share the telescope and the line (LITTLE THINGS and THINGS) receive the same band on 13 to 17 of the 17 default settings, whereas the seven pairs that differ in telescope, line or resolution agree on only 4 to 6. A verdict thus belongs to a data set more than to an object.
+
+\subsection{Sensitivity analysis}
+\label{sec:sensitivity}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Sensitivity of the verdicts.} Each row changes one constant of the baseline (blur control $2b$, $\delta = 2.9$, score $\rho$). $n$: objects with bands. \emph{Same}: share (\%) of default-setting verdicts equal to the baseline, on the objects with bands in both. \emph{Distorting}: share of objects for which the operator is distorting (MIP: maximum intensity projection; Shad.: Lambert shading; Thr.: noise threshold). $\phi^\star$: median orbit limit (degrees) at $a = 1$.}
+  \label{tab:sensitivity}
+  \footnotesize
+  \setlength{\tabcolsep}{3.2pt}
+  \input{tables/sensitivity}
+\end{table}
+
+The method has two free constants, the width of the blur control and the bin size $\delta$ of the reader, and one choice of score; \cref{tab:sensitivity} varies each in turn. At blur widths of $1.5b$ and $3b$, 92\% and 93\% of the default-setting verdicts are unchanged. The shares of the object-dependent operators move with the width, as they must, since the width defines which loss is acceptable. The extremes do not: the orbit of $30^\circ$ is distorting on at least 94\% of the objects at every width, and the median orbit limit stays between $2^\circ$ and $9^\circ$. Halving or doubling $\delta$ changes 6\% and 11\% of the verdicts. Replacing $\rho$ by Pearson's $r$ or by the structure score $S$ (SSIM) changes 23\% and 24\%, concentrated where the scores differ by construction: the log stretch, which preserves order but not values, is distorting on 25\% of the objects under $\rho$, on 56\% under $r$ and on 86\% under $S$. Orbit and maximum intensity projection are distorting on at least 80\% of the objects under all three scores, and the colormap and spectral binning under none.
+
+\subsection{Discussion}
+\label{sec:discussion}
+
+\paragraph{Comparison with expert judgment}
+In a survey of 95 visualization experts and scientists, Borkiewicz \etal~\cite{borkiewicz2026beautify} report that changes of camera position and of lighting are among the alterations judged most acceptable, and changes to the position of data and the omission or addition of features among the least acceptable. Our measurement agrees on omission: the noise threshold removes faint emission and is distorting on 47\% of the objects. For the camera, the two categories collide: the third axis of a cube is velocity, so an orbit, which only changes the viewpoint of a spatial volume, displaces the emission on the sky and is the costliest operator here. Likewise, depth of field and volumetric illumination can improve depth and size judgments in volume rendering~\cite{grosset2013dof,lindemann2011illumination}; in our measure depth of field costs little, but Lambert shading is distorting on 43\% of the objects. A cue that helps the perception of shape can thus cost readability of the data, a tension analogous to the perception-distortion trade-off in image restoration~\cite{blau2018perception}.

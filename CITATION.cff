@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite the report below."
+title: "cinecube"
+type: software
+version: 0.2.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/omarkhattab-dr/cinecube"
+abstract: "Measurement of how much of the data in an astronomical spectral-line cube remains readable after a cinematic rendering choice, with a catalog of 418 public cubes, the result tables and the sources of the report."
+keywords:
+  - scientific visualization
+  - volume rendering
+  - astronomy
+  - spectral-line cubes
+  - evaluation
+authors:
+  - family-names: Khattab
+    given-names: Omar
+    affiliation: "Texas A&M University"
+  - family-names: Baghipour
+    given-names: Arash
+    affiliation: "Texas A&M University"
+preferred-citation:
+  type: report
+  title: "How Much Science Survives the Shot? Measuring Cinematic Rendering Choices against Astronomical Data Cubes"
+  year: 2026
+  institution:
+    name: "Texas A&M University"
+  notes: "Course project report, VIZA 701"
+  authors:
+    - family-names: Khattab
+      given-names: Omar
+    - family-names: Baghipour
+      given-names: Arash

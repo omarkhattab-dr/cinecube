@@ -1,0 +1,55 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[pagenumbers]{cvpr}
+% \usepackage[review]{cvpr}
+
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+
+\def\confName{CVPR}
+\def\confYear{2026}
+
+\graphicspath{{figures/}}
+
+\newcommand{\mycourse}{VIZA 701: Introduction to Research in Visual Computing and Interactive Media}
+\newcommand{\myinstructor}{Instructor: Dr. Suryansh Kumar}
+
+\title{How Much Science Survives the Shot?\\
+Measuring Cinematic Rendering Choices against Astronomical Data Cubes}
+
+\author{Omar Khattab \qquad Arash Baghipour\\
+Texas A\&M University\\
+{\small \mycourse}\\
+{\small \myinstructor \quad December 4, 2026}
+}
+
+\begin{document}
+\twocolumn[{%
+\renewcommand\twocolumn[1][]{#1}%
+\maketitle
+\begin{center}
+  \captionsetup{type=figure}
+  \includegraphics[width=\textwidth]{fig_teaser.pdf}
+  \captionof{figure}{\textbf{Which cinematic choices keep the data readable?} CO emission of the galaxy NGC~628 (top) and of the disk around HD~163296 (bottom), rendered without alteration (\emph{Reference}) and with seven cinematic operators at their default settings. Under each frame: the data recovered $\rho$, the rank correlation between the values read back from the frame and the integrated intensity map, and the verdict relative to two controls of the same object (P~preserving, C~conditional, D~distorting; \cref{sec:scores}). A colormap costs nothing, a stretch or a noise threshold is acceptable for one object but not for the other, and an orbit of $30^\circ$ leaves the galaxy recognizable but displaces its emission.}
+  \label{fig:teaser}
+\end{center}%
+}]
+
+\input{sections/00_abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/07_conclusion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{refs}
+}
+
+\end{document}

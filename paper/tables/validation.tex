@@ -1,0 +1,24 @@
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Check & $n$ & Result \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Controls: median $\rho$ [quartiles]}} \\
+\hspace{0.5em}Reference & 260 & $0.985$ $[0.956,\, 0.994]$ \\
+\hspace{0.5em}Blur, FWHM $2b$ & 260 & $0.829$ $[0.732,\, 0.901]$ \\
+\hspace{0.5em}Wrong ramp, $\gamma = 0.5$ & 260 & $0.993$ $[0.986,\, 0.996]$ \\
+\hspace{0.5em}Shuffled pixels & 260 & $0.000$ $[-0.009,\, 0.011]$ \\
+\hspace{0.5em}Noise only & 260 & $0.000$ $[-0.010,\, 0.009]$ \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Reference render: difference from $M_0$, of the peak}} \\
+\hspace{0.5em}Our renderer, largest & 277 & $1.4 \times 10^{-14}$ \\
+\hspace{0.5em}Path tracer, 256 samples, median & 277 & 0.22\% \\
+\hspace{0.5em}Path tracer, 256 samples, largest & 277 & 1.30\% \\
+\hspace{0.5em}Path tracer, 256 samples, below 1\% & 277 & 275 \\
+\hspace{0.5em}Path tracer, 4096 samples, largest & 4 & 0.31\% \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Reproducibility}} \\
+\hspace{0.5em}Two machines, verdicts that differ & 27{,}146 & 0 \\
+\hspace{0.5em}Two machines, largest difference & 81{,}438 & $1.4 \times 10^{-15}$ \\
+\hspace{0.5em}Hand or automatic cut, equal verdicts & 4 & 13 to 17 of 17 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{5}{c}{Distorting (\%)} & \\
+\cmidrule(lr){4-8}
+Variant & $n$ & Same & Orbit & MIP & Shad. & Thr. & Log & $\phi^\star$ \\
+\midrule
+Baseline & 232 & -- & 100 & 89 & 43 & 47 & 25 & 4 \\
+\midrule
+Blur control, $1b$ & 221 & 77 & 100 & 98 & 91 & 99 & 58 & 2 \\
+Blur control, $1.5b$ & 229 & 92 & 100 & 97 & 70 & 74 & 38 & 4 \\
+Blur control, $3b$ & 241 & 93 & 99 & 61 & 27 & 24 & 16 & 8 \\
+Blur control, $4b$ & 248 & 89 & 94 & 46 & 21 & 17 & 10 & 9 \\
+\midrule
+Reader, $\delta = 1.45$ & 248 & 94 & 100 & 90 & 43 & 46 & 27 & -- \\
+Reader, $\delta = 5.8$ & 217 & 89 & 99 & 85 & 52 & 51 & 23 & -- \\
+\midrule
+Score: Pearson $r$ & 254 & 77 & 99 & 80 & 49 & 13 & 56 & -- \\
+Score: $S$ (SSIM) & 260 & 76 & 98 & 85 & 11 & 37 & 86 & -- \\
+\bottomrule
+\end{tabular}

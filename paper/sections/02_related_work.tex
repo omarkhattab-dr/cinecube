@@ -1,0 +1,14 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Cinematic visualization and trust}
+Cinematic visualization is a production practice with its own conventions~\cite{litaker2013cinematic,rector2007image}; experts have judged which aesthetic alterations of a visualization they accept~\cite{borkiewicz2026beautify}, and audience studies examine how labels, aesthetics and embellishment affect the way viewers read and trust such images~\cite{jensen2024picture,stepanovic2024dome,smith2011aesthetics,lin2021aesthetics,song2025trust,lisnic2023misleading}. These studies ask people what is acceptable; we measure what stays readable.
+
+\paragraph{Rendering spectral cubes}
+Cube rendering rests on optical models of emission and absorption~\cite{max1995optical,peters2014physics} and is done on GPUs, in virtual reality and in Blender~\cite{hassan2012gpu,taylor2025frelled,sivitilli2026idavie}. Velocity is not depth~\cite{beaumont2013quantifying}, and recent work reconstructs three-dimensional models from cubes~\cite{levis2025revealing,grassi2026differentiable}. These works build or display the volume; none scores the rendered frame against the data.
+
+\paragraph{Measuring fidelity}
+A visualization can be evaluated by reconstructing the data from it~\cite{bujack2026truth} or by whether data changes produce matching visual changes~\cite{kindlmann2014algebraic}. Colormaps have been assessed in theory and with participants~\cite{bujack2018good,liu2018rainbow}, images are compared with difference metrics~\cite{wang2004ssim,andersson2020flip,zhang2018lpips}, and fidelity trades against naturalness~\cite{blau2018perception}. We add a zero point from astronomy and controls per object, and apply reconstruction to cinematic operators on 260 objects.
+
+\paragraph{Perception of volume renderings}
+Illumination and depth of field can improve depth and shape perception in volume rendering~\cite{lindemann2011illumination,grosset2013dof}, and validated scales measure aesthetic pleasure~\cite{he2023beauvis} and trust~\cite{wang2025trust}; these are the instruments for the human study of \cref{sec:limitations}. We measure what a frame conveys about the data, not how it is perceived (\cref{sec:discussion}).

@@ -1,0 +1,16 @@
+\section{Introduction}
+\label{sec:intro}
+
+Cinematic scientific visualization renders data with the tools of film for planetarium domes, documentaries and museums~\cite{litaker2013cinematic,borkiewicz2026beautify}, and its audiences tend to take what they see as data~\cite{stepanovic2024dome,jensen2024picture}; astronomical images are already processed for presentation~\cite{rector2007image}; spectral cubes are now rendered as 3D volumes~\cite{hassan2012gpu,taylor2025frelled,sivitilli2026idavie}.
+
+Every choice in such a render trades look against data. A colormap, a light, a glow or a camera move can hide, invent or move emission. Which choices are acceptable is settled by expert opinion~\cite{borkiewicz2026beautify}, and the look of a picture changes how far people trust it~\cite{lin2021aesthetics,smith2011aesthetics}. A cube adds a difficulty: its third axis is velocity, not depth~\cite{beaumont2013quantifying}. \Cref{fig:teaser} shows the range of outcomes: a colormap costs nothing, a stretch or a noise threshold is acceptable for one object but not for the other, and a $30^\circ$ orbit keeps a galaxy recognizable while displacing its emission.
+
+A visualization can be evaluated by reading the data back out of the image~\cite{bujack2026truth,kindlmann2014algebraic}, but this has not been done for cinematic renderings of cubes. A cube offers a natural zero point: the plainest volume render, emission only along the velocity axis, is the moment~0 map that astronomers derive from every cube~\cite{max1995optical,teague2019moment}. Every cinematic choice then becomes a measurable departure from a science product.
+
+We write each choice as an operator with a setting and apply it alone to this reference (\cref{fig:pipeline}). A model reader turns the frame back into values through its legend, a score measures how well they keep the order of the moment~0 map, and two controls of the same object turn the score into a verdict and each operator into a limit. We ran the procedure on 418 public cubes with 17 operators and scored 27,146 frames; 260 objects form the sample. Our contributions are:
+\begin{enumerate}
+  \item A measurement procedure with a zero point from astronomy and controls per object;
+  \item Its evaluation at catalog scale, with a verdict and a limit for each setting;
+  \item The findings: which choices are free, how small the camera budget is (median limit $4^\circ$), and that a verdict follows the data set more than the object type;
+  \item A validation in a path tracer, on a second machine and under a sensitivity analysis.
+\end{enumerate}

@@ -1,0 +1,13 @@
+{
+ "cubes": 277,
+ "scores_compared": 81438,
+ "scores_identical": 80999,
+ "max_abs_difference": 1.4432899320127035e-15,
+ "verdicts_compared": 27146,
+ "verdicts_different": 0,
+ "scores": "data recovered, structure kept and flux visible of the 98 frames of every cube that passes the quality check",
+ "machines": [
+  "linux, 2 cores",
+  "google colab, 8 cores"
+ ]
+}
